@@ -1,5 +1,5 @@
 import { isInArrStr } from '../utils/arrFn';
-import { escapeStrHtml } from '../utils/domFn';
+import { escapeLiteStrHtml } from '../utils/domFn';
 import {
   isArr,
   isObj
@@ -89,24 +89,24 @@ export const isCategoryCase = (
 
 export const crCategories = (
   data
-) => data.map(item => escapeStrHtml(item.c));
+) => data.map(item => escapeLiteStrHtml(item.c));
 
 export const crCategoryPoint = (
   y,
   n
 ) => {
-  const c = escapeStrHtml(n);
+  const c = escapeLiteStrHtml(n);
   return { y, name: c, c };
 }
 
 export const fCrTreeMapPoint = (title) => {
-  const _title = escapeStrHtml(title);
+  const _title = escapeLiteStrHtml(title);
   return (
     value,
     label
   ) => ({
     value,
-    label: escapeStrHtml(label),
+    label: escapeLiteStrHtml(label),
     title: _title
   });
 }

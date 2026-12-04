@@ -16,6 +16,10 @@ export const escapeStrHtml = (str) => isStr(str)
   ? str.replace(_reEscapeHtml, (ch) => HP_ESCAPE_HTML[ch] || ch)
   : ''
 
+export const escapeLiteStrHtml = (
+  str
+) => escapeStrHtml(str).replaceAll(' &amp; ', ' & ')
+
 export const escapeNumberOr = (v) => isNumber(v)
   ? ''+v
   : escapeStrHtml(v)
